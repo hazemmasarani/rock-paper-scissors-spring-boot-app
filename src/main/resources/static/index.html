@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧻🧱⚔ Rock Paper Scissors</title>
+</head>
+<body>
+    Which one do you choose?</br> </br>
+    <a href="#" onclick="playRoshambo('rock')">Rock</a> &nbsp; &nbsp;
+    <a href="#" onclick="playRoshambo('paper')">Paper</a> &nbsp; &nbsp;
+    <a href="#" onclick="playRoshambo('scissors')">Scissors</a> &nbsp; &nbsp;
+    <br>
+    </hr>
+    </br>
+    <div id="result"></div>
+    <br>
+    <span id="wins"></span> &nbsp; &nbsp;
+    <span id="losses"></span> &nbsp; &nbsp;
+    <span id="ties"></span> &nbsp; &nbsp;
+</body>
+
+<script>
+    async function playRoshambo(choice) {
+        url = "http://localhost:8080/score/wins";
+        result = "wins";
+        if (choice === 'rock') {
+            url = "http://localhost:8080/score/ties";
+            result = "ties";
+        } else if (choice === 'scissors') {
+            url = "http://localhost:8080/score/losses";
+            result = "losses";
+        }
+
+        try {
+            const resp = await fetch(url, { method: 'POST' });
+            const theScore = await resp.json();
+            document.getElementById('wins').innerHTML = "Wins: " + theScore.wins;
+            document.getElementById('losses').innerHTML = "Losses: " + theScore.losses;
+            document.getElementById('ties').innerHTML = "Ties: " + theScore.ties;
+
+            document.getElementById('result').innerHTML = "You chose " + choice + ". You " + result + "!";
+        } catch (error) {
+            console.error('Error:', error);
+        }
+    }
+</script>
+
+</html>
